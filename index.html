@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Your THCa Experience | Mood</title>
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: ui-rounded, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: transparent;
+}
+
+/* ── Layout ──────────────────────────────────────────── */
+.qw {
+  padding: 12px 16px 20px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* ── Card ────────────────────────────────────────────── */
+.card {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 2px 20px rgba(27,58,47,0.10), 0 1px 4px rgba(27,58,47,0.06);
+  overflow: hidden;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  transform-origin: top center;
+}
+.card.out {
+  opacity: 0;
+  transform: scale(0.98) translateY(6px);
+}
+
+/* ── Card top band ───────────────────────────────────── */
+.band {
+  background: #1B3A2F;
+  padding: 18px 24px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.band-label {
+  color: rgba(255,255,255,0.65);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.band-title {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Progress track */
+.prog-track {
+  flex-shrink: 0;
+  width: 48px;
+  height: 4px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.prog-fill {
+  height: 100%;
+  background: #C8A951;
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+/* ── Body ────────────────────────────────────────────── */
+.body {
+  padding: 24px 24px 20px;
+}
+
+.question {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1B3A2F;
+  line-height: 1.38;
+  margin-bottom: 6px;
+}
+.sub {
+  font-size: 0.84rem;
+  color: #7A9088;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+/* ── Answer buttons ──────────────────────────────────── */
+.answers {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.abtn {
+  width: 100%;
+  padding: 13px 16px;
+  background: #F6FAF8;
+  border: 2px solid #E3EEE9;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s, transform 0.12s;
+  outline: none;
+}
+.abtn:hover {
+  border-color: #1B3A2F;
+  background: #EEF7F2;
+  transform: translateY(-1px);
+}
+.abtn:active, .abtn.chosen {
+  border-color: #1B3A2F;
+  background: #1B3A2F;
+  transform: scale(0.99);
+}
+.abtn:active .atext, .abtn.chosen .atext {
+  color: #fff;
+}
+.aicon {
+  font-size: 1.35rem;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.atext {
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: #1B3A2F;
+  line-height: 1.4;
+  transition: color 0.15s;
+}
+
+/* ── Result ──────────────────────────────────────────── */
+.result-band {
+  padding: 20px 24px 16px;
+}
+.result-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.result-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #1B3A2F;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.result-body-wrap {
+  padding: 16px 24px 20px;
+}
+.result-body {
+  font-size: 0.9rem;
+  color: #3D524A;
+  line-height: 1.65;
+  margin-bottom: 14px;
+}
+.result-note {
+  font-size: 0.82rem;
+  color: #5A7068;
+  line-height: 1.6;
+  padding: 11px 14px;
+  background: rgba(27,58,47,0.06);
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 13px 20px;
+  background: #1B3A2F;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.93rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.18s, transform 0.12s;
+  box-sizing: border-box;
+  margin-bottom: 8px;
+}
+.cta:hover {
+  background: #2D5A3D;
+  transform: translateY(-1px);
+}
+.cta-arrow {
+  margin-left: 6px;
+  transition: transform 0.18s;
+}
+.cta:hover .cta-arrow {
+  transform: translateX(3px);
+}
+.restart {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  background: transparent;
+  border: none;
+  color: #8AA89E;
+  font-size: 0.82rem;
+  cursor: pointer;
+  text-align: center;
+  transition: color 0.18s;
+}
+.restart:hover { color: #1B3A2F; }
+
+/* ── Accent bg palettes ──────────────────────────────── */
+.a-gold    { background: linear-gradient(135deg, #FDF8EE, #F9EECF); }
+.a-sage    { background: linear-gradient(135deg, #EEF7F0, #DFF0E4); }
+.a-lav     { background: linear-gradient(135deg, #F1EDFB, #E7E0F7); }
+.a-blush   { background: linear-gradient(135deg, #FCF0EE, #F6E0DC); }
+
+/* ── Responsive ──────────────────────────────────────── */
+@media (max-width: 380px) {
+  .band, .body, .result-band, .result-body-wrap { padding-left: 18px; padding-right: 18px; }
+  .question { font-size: 1.05rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="qw">
+  <div class="card" id="card"></div>
+</div>
+
+<script>
+// ── Quiz content ─────────────────────────────────────────────────────────────
+
+var Q = {
+
+  // ── Round 1 ──────────────────────────────────────────────────────────────
+
+  q1: {
+    prog: '50%',
+    label: 'Question 1 of 2',
+    title: 'Find Your Match',
+    question: 'Pick the one that sounds most like you:',
+    sub: 'Personality first. Products second.',
+    answers: [
+      { icon: '🔥', text: 'I\'m a purist. I want the real thing, done the way it\'s always been done.', next: 'q2a' },
+      { icon: '⚡', text: 'I\'m practical. I want something ready when I am, no setup required.', next: 'q2b' },
+      { icon: '🔬', text: 'I\'m a curious one. I like exploring and finding what actually works for me.', next: 'q2c' }
+    ]
+  },
+
+  // ── Round 2A: The Purist ─────────────────────────────────────────────────
+
+  q2a: {
+    prog: '100%',
+    label: 'Question 2 of 2',
+    title: 'The real thing, your way',
+    question: 'When you picture that ideal experience, where are you?',
+    sub: 'One more and you\'re done.',
+    answers: [
+      { icon: '🌿', text: 'Settled in. Rolling, packing, taking my time with the whole ritual.', next: 'r_flower_purist' },
+      { icon: '🌍', text: 'On the move. I want the full experience wherever I end up.', next: 'r_vapes_purist' }
+    ]
+  },
+
+  // ── Round 2B: The Practical One ──────────────────────────────────────────
+
+  q2b: {
+    prog: '100%',
+    label: 'Question 2 of 2',
+    title: 'Practical, done right',
+    question: 'What does "ready when you are" actually look like?',
+    sub: 'One more and you\'re done.',
+    answers: [
+      { icon: '📱', text: 'Pocket-sized and on-demand. I want to draw and go.', next: 'r_vapes_practical' },
+      { icon: '🎯', text: 'Pre-measured and consistent. I want to know exactly what I\'m getting.', next: 'r_gummies_practical' }
+    ]
+  },
+
+  // ── Round 2C: The Curious One ────────────────────────────────────────────
+
+  q2c: {
+    prog: '100%',
+    label: 'Question 2 of 2',
+    title: 'Curious, your way',
+    question: 'What kind of exploring are you in the mood for?',
+    sub: 'One more and you\'re done.',
+    answers: [
+      { icon: '🗺️', text: 'Wide. Different cannabinoids, different characters, see what each one does.', next: 'r_gummies_curious' },
+      { icon: '🔭', text: 'Deep. One cannabinoid, lots of variety within it. Strains, terpenes, genetics.', next: 'r_flower_curious' }
+    ]
+  },
+
+  // ── Results ───────────────────────────────────────────────────────────────
+
+  r_flower_purist: {
+    type: 'result',
+    accent: 'a-gold',
+    eyebrowColor: '#A07820',
+    eyebrow: '🔥 Your match',
+    title: 'THCa Flower',
+    body: "You want the real thing and THCa flower is exactly that. Heat dramatically amplifies THCa's potency on the draw, delivering the full, classic cannabis experience you're benchmarking against. The ritual is built in.",
+    note: "Mood's flower comes in Economy, Premium, and Top Shelf tiers. All hand-inspected, burn-tested, and shipped with a batch-matched COA.",
+    cta: { text: 'Browse THCa Flower', url: 'https://mood.com/shop/product-category/flower' }
+  },
+
+  r_vapes_purist: {
+    type: 'result',
+    accent: 'a-lav',
+    eyebrowColor: '#5A4590',
+    eyebrow: '🔥 Your match',
+    title: 'THCa + THCh Vapes',
+    body: "Full-potency THCa in a format that travels. Mood's vape lineup moved to THCa and THCh formulations, leaving HHC behind for something with more character and real potency on the draw. The experience follows you.",
+    note: "Heat activates the THCa the moment you draw. No grinding, no rolling, nothing to set up.",
+    cta: { text: 'Browse Vapes', url: 'https://mood.com/shop/product-category/vapes' }
+  },
+
+  r_vapes_practical: {
+    type: 'result',
+    accent: 'a-lav',
+    eyebrowColor: '#5A4590',
+    eyebrow: '⚡ Your match',
+    title: 'THCa + THCh Vapes',
+    body: "Pocket-sized, charged, and ready. Mood's vapes run on THCa and THCh formulations, so the potency is real and the experience is immediate. Draw, and the heat does the rest.",
+    note: "The lineup moved away from HHC toward THCa and THCh for stronger, more plant-forward results. Nothing to prep, nothing to clean.",
+    cta: { text: 'Browse Vapes', url: 'https://mood.com/shop/product-category/vapes' }
+  },
+
+  r_gummies_practical: {
+    type: 'result',
+    accent: 'a-blush',
+    eyebrowColor: '#9C3D2E',
+    eyebrow: '⚡ Your match',
+    title: 'Gummies',
+    body: "Pre-measured amounts, consistent results, no equipment. Mood's gummy lineup covers Delta-9, Delta-8, and THCv, so there's a clear starting point for every preference and a predictable experience every time.",
+    note: "Onset is gradual compared to flower or vapes. Give it time before going back for more.",
+    cta: { text: 'Browse Gummies', url: 'https://mood.com/shop/product-category/gummies' }
+  },
+
+  r_gummies_curious: {
+    type: 'result',
+    accent: 'a-sage',
+    eyebrowColor: '#2A6B40',
+    eyebrow: '🔬 Your match',
+    title: 'Gummies',
+    body: "The full cannabinoid range lives in the gummy lineup. Delta-8 for a mellower experience, Delta-9 for the classic, THCv for something with a noticeably different character. Each one is its own thing, and pre-measured amounts make it easy to take your time.",
+    note: "Start with one cannabinoid at a time. It's the clearest way to figure out what actually works for you.",
+    cta: { text: 'Browse Gummies', url: 'https://mood.com/shop/product-category/gummies' }
+  },
+
+  r_flower_curious: {
+    type: 'result',
+    accent: 'a-gold',
+    eyebrowColor: '#A07820',
+    eyebrow: '🔬 Your match',
+    title: 'THCa Flower',
+    body: "If you want to go deep, THCa flower is where the real variety lives. Same cannabinoid, completely different experiences across strains, terpene profiles, and genetics. Mood's Top Shelf tier is where the craft stuff is.",
+    note: "Heat dramatically amplifies THCa's potency, so every strain is a slightly different version of the full experience. That's the exploration.",
+    cta: { text: 'Browse THCa Flower', url: 'https://mood.com/shop/product-category/flower' }
+  }
+
+};
+
+// ── Render ───────────────────────────────────────────────────────────────────
+
+var card = document.getElementById('card');
+
+function render(key) {
+  var s = Q[key];
+  var html = '';
+
+  if (s.type === 'result') {
+    html =
+      '<div class="result-band ' + s.accent + '">' +
+        '<div class="result-eyebrow" style="color:' + s.eyebrowColor + '">' + s.eyebrow + '</div>' +
+        '<div class="result-title">' + s.title + '</div>' +
+      '</div>' +
+      '<div class="result-body-wrap">' +
+        '<p class="result-body">' + s.body + '</p>' +
+        (s.note ? '<div class="result-note">' + s.note + '</div>' : '') +
+        '<a class="cta" href="' + s.cta.url + '" target="_blank" rel="noopener">' +
+          s.cta.text + '<span class="cta-arrow">&#8594;</span>' +
+        '</a>' +
+        '<button class="restart" onclick="restart()">&#8592; Start over</button>' +
+      '</div>';
+  } else {
+    var answersHtml = '';
+    for (var i = 0; i < s.answers.length; i++) {
+      var a = s.answers[i];
+      answersHtml +=
+        '<button class="abtn" onclick="choose(this,\'' + a.next + '\')">' +
+          '<span class="aicon">' + a.icon + '</span>' +
+          '<span class="atext">' + a.text + '</span>' +
+        '</button>';
+    }
+    html =
+      '<div class="band">' +
+        '<div>' +
+          '<div class="band-label">' + s.label + '</div>' +
+          '<div class="band-title">' + s.title + '</div>' +
+        '</div>' +
+        '<div class="prog-track"><div class="prog-fill" style="width:' + s.prog + '"></div></div>' +
+      '</div>' +
+      '<div class="body">' +
+        '<div class="question">' + s.question + '</div>' +
+        '<div class="sub">' + s.sub + '</div>' +
+        '<div class="answers">' + answersHtml + '</div>' +
+      '</div>';
+  }
+
+  card.innerHTML = html;
+  card.classList.remove('out');
+  sendHeight();
+}
+
+function choose(btn, nextKey) {
+  btn.classList.add('chosen');
+  setTimeout(function() { go(nextKey); }, 180);
+}
+
+function go(key) {
+  card.classList.add('out');
+  setTimeout(function() { render(key); }, 240);
+}
+
+function restart() {
+  go('q1');
+}
+
+// ── Auto-resize for Shopify iframe ───────────────────────────────────────────
+
+function sendHeight() {
+  var h = document.documentElement.scrollHeight;
+  window.parent.postMessage({ type: 'iframeResize', height: h }, '*');
+  // Also support legacy Shopify height messages
+  window.parent.postMessage('resize::' + h, '*');
+}
+
+window.addEventListener('load', sendHeight);
+window.addEventListener('resize', sendHeight);
+
+// ── Init ─────────────────────────────────────────────────────────────────────
+
+render('q1');
+</script>
+
+</body>
+</html>
